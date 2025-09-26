@@ -1,0 +1,27 @@
+#!/bin/bash
+cd ~
+
+if [ -d omarchy-custom-setup ]; then
+  read -p "Temp dir already exists, delete it? y/n " -n 1 -r answer
+  echo
+  if [[ $answer =~ ^[Yy]$ ]]; then
+    rm -rf omarchy-custom-setup
+  else
+    echo "Exiting"
+    exit 1
+  fi
+fi
+
+mkdir -p omarchy-custom-setup
+cd omarchy-custom-setup
+
+git clone git@github.com:emdmed/omarchy-projects-menu.git
+cd omarchy-projects-menu
+
+cp -i files/v3/omarchy-menu ~/.local/share/omarchy/bin/
+cp -i files/omarchy-custom-config/looknfeel.conf ~/.local/share/omarchy/default/hypr/
+cp -i files/omarchy-custom-config/omarchy-default.css ~/.local/share/omarchy/default/walker/themes/
+cp -i files/omarchy-custom-config/waybar/config.jsonc ~/.config/waybar/
+cp -i files/omarchy-custom-config/waybar/style.css ~/.config/waybar/
+
+rm -rf ~/omarchy-custom-setup
